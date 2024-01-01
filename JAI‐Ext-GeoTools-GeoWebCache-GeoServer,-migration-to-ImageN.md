@@ -3,11 +3,63 @@ JAI(-EXT) operators used in Geo* stack
 
 The list of operators used has been gathered grepping the code for ParameterBlock, ParameterBlockJAI and direct descriptor usage.
 
-Operator   |   Origin     |
------------|--------------|
-VectorBinarize | JAI-EXT only |
-ImageRead      | ImageIO      |
-ImageReadMT    | 
+| Opeator                     | Origin                  | Notes                                           |
+| --------------------------- | ----------------------- | ----------------------------------------------- |
+| RecodeRaster                | GeoServer               | BIL community module                            |
+| VerticalTransform           | GeoServer               |                                                 |
+| org.geotools.ColorInversion | GeoTools                |                                                 |
+| org.geotools.ColorReduction | GeoTools                |                                                 |
+| TransparencyFill            | GeoTools                |                                                 |
+| ImageRead                   | ImageIO                 |                                                 |
+| ImageWrite                  | ImageIO                 |                                                 |
+| ImageReadMT                 | ImageIO-EXT             |                                                 |
+| Add                         | JAI                     | Covered by JAI-EXT Algebra Sum mode             |
+| AddConst                    | JAI                     | Covered by JAI-EXT OperationConst Sum mode      |
+| And                         | JAI                     | Covered by JAI-EXT Algebra And mode             |
+| Extrema                     | JAI                     | Covered by JAI-EXT Stats Extrema                |
+| Histogram                   | JAI                     | Covered by JAI-EXT Stats HistogramMode          |
+| ImageFunction               | JAI                     |                                                 |
+| Invert                      | JAI                     |                                                 |
+| Mean                        | JAI                     | Covered by JAI-EXT Stats MeanSum                |
+| Multiply                    | JAI                     | Covered by JAI-EXT Algebra Sum mode             |
+| MultiplyConst               | JAI                     | Covered by JAI-EXT OperationConst Multiply mode |
+| Not                         | JAI                     | Covered by JAI-EXT Algebra Not mode             |
+| Or                          | JAI                     | Covered by JAI-EXT Algebra Or mode              |
+| Subtract                    | JAI                     | Covered by JAI-EXT Algebra Subtract mode        |
+| XorConst                    | JAI                     | Covered by JAI-EXT Algebra Xor mode             |
+| Algebra                     | JAI-EXT                 |                                                 |
+| ClassBreaks                 | JAI-EXT                 |                                                 |
+| ColorIndexer                | JAI-EXT                 |                                                 |
+| GenericPiecewise            | JAI-EXT                 |                                                 |
+| OperationConst              | JAI-EXT                 | Variant of Algebra with one constant operand    |
+| RangeLookup                 | JAI-EXT                 | Aliases as RLookup                              |
+| RasterClassifier            | JAI-EXT                 |                                                 |
+| Stats                       | JAI-EXT                 |                                                 |
+| VectorBinarize              | JAI-EXT                 |                                                 |
+| VectorBinarize              | JAI-EXT                 |                                                 |
+| ZonalStats                  | JAI-EXT                 |                                                 |
+| ZonalStats                  | JAI-EXT                 |                                                 |
+| Affine                      | JAI-EXT (overrides JAI) |                                                 |
+| BandCombine                 | JAI-EXT (overrides JAI) |                                                 |
+| BandMerge                   | JAI-EXT (overrides JAI) |                                                 |
+| BandSelect                  | JAI-EXT (overrides JAI) |                                                 |
+| Binarize                    | JAI-EXT (overrides JAI) |                                                 |
+| Border                      | JAI-EXT (overrides JAI) |                                                 |
+| ColorConvert                | JAI-EXT (overrides JAI) |                                                 |
+| Convolve                    | JAI-EXT (overrides JAI) |                                                 |
+| Crop                        | JAI-EXT (overrides JAI) |                                                 |
+| ErrorDiffusion              | JAI-EXT (overrides JAI) |                                                 |
+| Format                      | JAI-EXT (overrides JAI) | Uses CopyOpImage from JAI internally            |
+| Lookup                      | JAI-EXT (overrides JAI) |                                                 |
+| Mosaic                      | JAI-EXT (overrides JAI) |                                                 |
+| Null                        | JAI-EXT (overrides JAI) |                                                 |
+| OrderedDither               | JAI-EXT (overrides JAI) |                                                 |
+| Rescale                     | JAI-EXT (overrides JAI) |                                                 |
+| Scale                       | JAI-EXT (overrides JAI) |                                                 |
+| Translate                   | JAI-EXT (overrides JAI) |                                                 |
+| Warp                        | JAI-EXT (overrides JAI) |                                                 |
+| Contour                     | JaiTools                |                                                 |
+| Vectorize                   | JaiTools                |
 
 Direct JAI imports in the Geo* stack
 ------------------------------------
