@@ -19,7 +19,7 @@ The list of operators used has been gathered grepping the code for ParameterBloc
 | Extrema                     | JAI                     | Covered by JAI-EXT Stats Extrema                |
 | Histogram                   | JAI                     | Covered by JAI-EXT Stats HistogramMode          |
 | ImageFunction               | JAI                     |                                                 |
-| Invert                      | JAI                     |                                                 |
+| Invert                      | JAI                     | Covered by JAI-EXT Algebra Invert mode          |
 | Mean                        | JAI                     | Covered by JAI-EXT Stats MeanSum                |
 | Multiply                    | JAI                     | Covered by JAI-EXT Algebra Sum mode             |
 | MultiplyConst               | JAI                     | Covered by JAI-EXT OperationConst Multiply mode |
