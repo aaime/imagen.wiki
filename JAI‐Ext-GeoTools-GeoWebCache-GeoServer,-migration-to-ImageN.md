@@ -1,3 +1,17 @@
+JAI(-EXT) operators used in Geo* stack
+--------------------------------------
+
+The list of operators used has been gathered grepping the code for ParameterBlock, ParameterBlockJAI and direct descriptor usage.
+
+Operator   |   Origin     |
+-----------|--------------|
+VectorBinarize | JAI-EXT only |
+ImageRead      | ImageIO      |
+ImageReadMT    | 
+
+Direct JAI imports in the Geo* stack
+------------------------------------
+
 The following classes are needed by the Geo* stack of projects (including JAI-EXT):
 
 ```
