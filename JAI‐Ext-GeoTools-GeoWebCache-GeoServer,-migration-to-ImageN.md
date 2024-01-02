@@ -1,5 +1,58 @@
-JAI(-EXT) operators used in Geo* stack
---------------------------------------
+# Summary
+
+This document summarizes findings about the existing status of the JAI usage in GeoTools, GeoServer and GeoWebCache (referred to as GeoTrio in the rest of the document), and proposes
+steps forward to address a migration from JAI to ImageN.
+
+# Current situation
+
+## Issues with JAI
+
+
+JAI has been serving the raster processing needs of the GeoTrio for a while, but is not facing dead ends:
+
+* The license is not properly open source (we can use the binary but we should not be looking at the sources, that have a different license). 
+* Has not been maintained for tens of years
+* Uses reflective access to internal JDK packages
+
+ImageN is a clean license (Apache 2.0) re-release of the JAI sources, provided by Oracle to the Eclipse project.
+While it's a clean code dump, it completely lacks tests, and has a rather monolithic architecture (e.g., all operators are lumped in the same output jar).
+
+# JAI-EXT
+
+While the GeoTrio has plenty imports towards JAI directly, it mostly relies on the JAI-EXT operator implementations. 
+
+JAI-EXT rewrote several JAI operations to:
+* Fix bugs
+* Improve performance
+* Add support for GIS concepts such as NoData, in both operators and interpolators.
+* Add support for new implementations of key concepts such as the tile cache, a ROI based on Geometry, and more.
+* Add novel functionality (zonal stats, class breaks, Jiffle, vector binarization, and more)
+
+The project is modularized [at the operator level](https://github.com/geosolutions-it/jai-ext/tree/master), and offers separate modules also for novel implementations requiring large dependencies (concurrent tile cache case, using Guava). The code is typically well tested via JUnit tests.
+
+JAI-EXT is also licensed as Apache 2.0.
+
+# Moving forward
+
+The ImageN project provides the clean license and all the basic underpinnings, while JAI-EXT provides improved implementations of most operators used by GeoTrio as well as tests. The obvious idea is then to merge the two projects into one:
+
+* Keep ImageN as the main project.
+* Migrate from JAI-EXT all implementations that override the old JAI ones, thus contributing to the project tests, NoData support, fixes and improvements.
+* Keep the JAI-EXT fine-grained modularization as much possible.
+* Move the portion of ImageN that is not used by GeoTrio in an unsupported module, that won't initially have tests and won't be part of the releases, allowing interested parties in the downstream user community to contribute improvements and eventually graduate other operators to supported land.
+
+ImageN should also adopt the same basic development approaches as the GeoTrio projects:
+
+* Java 11 minimum supported version.
+* Automatic formatting based on a common code convention (Google or Palantir).
+* Basic QA (starting with minimal checks, to eventually align with the same QA as GeoTrio).
+
+The migration should be supported by a script, similar to the one used for the GeoTools OpenGIS package removal, that would help downstream projects a quick migration to ImageN. 
+There will likely be some issues, as all operators now live in the ``javax.media.jai.operator`` package, while they will be split into dedicated packages in a fine-grained module split, but a dedicated script should be able to overcome most of them.
+
+# Appendix
+
+## JAI(-EXT) operators used in Geo* stack
 
 The list of operators used has been gathered grepping the code for ParameterBlock, ParameterBlockJAI and direct descriptor usage.
 
@@ -61,10 +114,9 @@ The list of operators used has been gathered grepping the code for ParameterBloc
 | Contour                     | JaiTools                |                                                 |
 | Vectorize                   | JaiTools                |
 
-Direct JAI imports in the Geo* stack
-------------------------------------
+# Direct JAI imports in the GeoTrio stack
 
-The following classes are needed by the Geo* stack of projects (including JAI-EXT):
+The following classes are needed by the GeoTrio stack of projects (including the ones used by JAI-EXT):
 
 ```
 javax.media.jai.AreaOpImage;
@@ -211,4 +263,4 @@ javax.media.jai.WarpQuadratic;
 javax.media.jai.WritableRenderedImageAdapter;
 ```
 
-The list has been derived from imports, usage of operators through parameter block will likely require other classes to be present. Also, the above classes will have their own dependencies.
+The list has been derived from imports, usage of operators through parameter block will likely require other classes to be present. Also, the above classes will have their dependencies.
